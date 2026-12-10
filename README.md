@@ -22,4 +22,4 @@ Status as of **December 9, 2026**. The local Windows setup uses **InfiniteLoop /
 
 ## Repository contents
 
-This repository documents the installed project and its validation. The game client, assets, runtime binaries, server source, and save data are outside this snapshot.
+The [custom server source archive](pgr-4.9.1-dormitory-custom-source.zip) contains the Dormitory Chores C# changes across four server files, with baseline hashes and reconstruction notes. [Source notes](SOURCE.md) document the baseline and verification. The full upstream server tree, game client, game assets, runtime binaries, saves, and credentials are separate from this archive.
