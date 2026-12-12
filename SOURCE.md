@@ -1,7 +1,24 @@
-# Punishing: Gray Raven 4.9.1 Dormitory custom source
+# Dormitory server changes
 
-The archive contains the December 9 custom server edits for the Dormitory daily reset, regular Chores eligibility and carryover, Quick Substitute payouts, and refresh notifications during a session. It includes 26 edits across four C# server files.
+**December 12, 2026 · English content 1824265**
 
-The base is the [InfiniteLoop 1.0.35 release](https://github.com/reiserFSs/InfiniteLoop/releases/tag/1.0.35). The archive stores the literal C# insertions and the original line positions. It reconstructs the four installed files exactly after newline normalization, and each installed file matches a document hash in the deployed server's portable PDB.
+The [Dormitory source archive](pgr-4.9.1-dormitory-custom-source.zip) covers 14 C# files and 9 related resources. It includes the original Chores fixes plus the newer Guide and mission checks, special residents, furniture placement, recovery, conversation rewards and Good Mood threshold.
 
-To inspect or replay the delta, normalize the matching upstream file to UTF-8 with LF and a terminal newline, then check its baseline SHA-256. In descending start-line order, replace the given number of lines at each one-based position with the listed source lines. The reconstructed file must match the modified SHA-256. Use a separate working copy for reconstruction. The account bootstrap, client patch, upstream checkout, and local data are separate from this archive.
+| Behavior | Local rule |
+| --- | --- |
+| Chores | Daily reset at 05:00 UTC. Quick Substitute costs 60 Mood and grants 10 bonus Decor Coins per worker. |
+| Room recovery | Uses the room's Beauty, Utility and Comfort scores. A rate can stay negative in a room with insufficient decoration. |
+| Resident events | Single and bulk completion share payout handling. Repeating a completed event does not grant a second reward. |
+| Mood | Good Mood starts at 80 on the English scale. Conversation gifts use the resident's Mood before the conversation. |
+
+The Mood bands come from the client table. Gift eligibility, coin allowances and the choice of follow-up rewards are local rules. The official server's complete award table is unavailable.
+
+## Inspect or restore
+
+Extract the archive and use Python 3.10 or newer with a local copy of [InfiniteLoop 1.0.35](https://github.com/reiserFSs/InfiniteLoop/releases/tag/1.0.35).
+
+```powershell
+py -3 replay_reviewed_source.py "..\InfiniteLoop-1.0.35" "..\PGR-Dorm-edits"
+```
+
+The output path must be new. The script verifies the baseline and reconstructed hashes before writing. The archive includes shared handlers that also contain changes used by other features. This subset is for review. Use the [full source changes](SOURCE-COVERAGE.md) for integration, or the [Windows download](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/latest) to run the server.

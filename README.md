@@ -1,25 +1,62 @@
 # Punishing: Gray Raven private server
 
-Status as of **December 9, 2026**. The local Windows setup uses **InfiniteLoop / AscNet 1.0.35**, a local MongoDB save, and the **English 4.9.1 Steam client** with asset index **1760520**. The existing desktop shortcut starts the stack, reuses the local sign-in, and reaches the lobby at 2560 × 1440 fullscreen. [InfiniteLoop upstream project](https://github.com/reiserFSs/InfiniteLoop)
+**Windows x64 · English 4.9.1 content · Index 1824265 · December 12, 2026**
 
-## What works
+[Download the portable Windows server](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/latest/download/pgr-4.9.1-portable-server-windows-x64.zip) · [Release notes](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/latest) · [Reviewed source](SOURCE-COVERAGE.md)
 
-| Area | Verified behavior |
+This is a local, solo server built on [InfiniteLoop / AscNet 1.0.35](https://github.com/reiserFSs/InfiniteLoop/releases/tag/1.0.35). It includes the server, .NET runtime, PowerShell and MongoDB. You supply a compatible game client and its setup. No game files, accounts or saved progress are bundled.
+
+## Start and stop
+
+1. Download **pgr-4.9.1-portable-server-windows-x64.zip** from Releases. The two ZIPs on the Code tab contain source changes.
+2. Extract the whole download to a new writable folder on Windows x64.
+3. Double-click **Start server.cmd**. Wait for the message that the server is running on loopback. Keep the window open while playing.
+4. Press **Enter** in that window to stop. Wait for shutdown to finish before copying your save.
+
+The server uses local TCP ports **8080**, **2335** and **27017**. If startup reports a busy port, close any other running copy first.
+
+**Upgrading from an earlier release?** Stop the old server, back up its entire `data` folder and keep the old installation intact. A new extraction starts with a fresh local database. Automatic save migration has not been tested.
+
+## Shop changes
+
+| Shop | What changes | When |
+| --- | --- | --- |
+| Supply | All six slots restock. One 20,000-Cog shard rotates through 26 choices. Reopening the game preserves the current offer. | Daily at 05:00 UTC |
+| Ore | The first 60 qualifying parts per offer cost 100,000 Tantalum Ore each. Further purchases cost 200,000. | Permanent purchase history |
+| Service | Anabasis shards, Unforsaken Beacon and Kelpie are available for 40, 500 and 300 certificates respectively. | One-time limits |
+| Voucher Exchange | First 20 of each listed S-rank shard cost 804 vouchers each, then 1,200. The first Memory Resonance Material Pick costs 1,020, then 3,000. | First of each month at 05:00 UTC |
+| Weekly packs | Weekly Limited Pack and the two weekly R&D bundles become available again. | Monday at 07:00 UTC in the separate package store |
+
+The server checks the current offer and price before spending currency. Reopening an expired listing cannot buy the previous shard. The daily order is local. Weekly packs and monthly discounts renew on the same products. Permanent Coating, Exchange, Recycle and Shard offers keep their own limits.
+
+## Other changes since December 9
+
+- **Dormitory.** The Guide and daily missions track more conditions. Restored special resident unlocks and missing furniture. Updated room placement checks, hourly recovery and single and bulk resident rewards. Conversation gifts use the resident's Mood before the event. Good Mood starts at 80. [Dorm details](SOURCE.md)
+- **Guide and menus.** The instructor panel loads and saves recruitment preferences. The Monthly Pass screen receives prices and currency icons at login. Time Trace records progress and prevents a repeat claim.
+- **Missions and mail.** Corrected 57 Beginner Guide rewards to 120 Squad EXP for eligible future claims. Previously claimed rewards stay claimed. Activation Date mail follows the English schedule. Updated gallery, sign-in, CUB, guild and feature data.
+- **Login and notices.** Updated the English content mapping and startup notifications. Local play omits the extra project notice and links. Hosted warning behavior is preserved.
+
+## What was tested
+
+| Check | Result |
 | --- | --- |
-| Opening story and navigation | All 12 Normal Chapter 1 stages were cleared on the local profile. The launcher reopened the lobby with saved sign-in. Members, Battle, Study, Trial Zone, and solo training were reached through the normal menus. |
-| Solo combat and settlement | 2B and Leia were tested in Dummy Training. Seven additional sessions, covering Simulated Battlefield, War Zone, and Phantom Pain Cage, entered and settled through the backend. All six distinct stages were marked passed in MongoDB, with War Zone bests and Pain Cage scores saved. |
-| Roster and account progression | The local profile retains 86 frames, their equipment, CUBs, Memories, and Awakening state. The provisioned save includes 464 character coatings, five alternate colors, 151 weapon coatings, and 17 home scenes. Character and equipment progression survived restart, and the locally eligible achievement rewards were claimed. |
-| Dormitory | The room, furniture, and residents load. Chores completed and paid Decor Coins. The December 9 server update sets the daily reset to **05:00 UTC**, lets regular jobs start with enough Stamina, and shows Quick Substitute’s **10 bonus Decor Coins per worker** and **60 Mood** cost. The reset time was checked in-game and 25 isolated checks covered reset, carryover, and duplicate claims. Commissions showed active timers and prior payout receipts. |
-| Leia assets and practice | The client accepted the matching asset index and loaded the shipped hotfix. Both outfits rendered distinct effects in native practice. Basic strings, sample orb chains, Ribbon Circuit, and both Signature variants were exercised on the regular outfit. |
-| Music Player | A favorite was added successfully after the fix, and the newly unlocked track played in-game. |
+| Portable download | Extracted to a fresh folder. Three server starts and clean shutdowns. All three ports returned to idle. |
+| Shop | 130 automated checks and four regression suites passed. Three complete in-game sessions on test, then three on stable. All 24 Daily and Voucher catalogs loaded. Reset boundaries used simulated time. |
+| Dorm | Room, Guide, commissions and resident progress were checked across restarts. Isolated tests covered Mood boundaries, duplicate rewards and all 34 supplied room layouts. |
+| Earlier gameplay checks | Normal Chapter 1, solo training, selected War Zone, Simulated Battlefield and Phantom Pain Cage stages, character progression and Music Player favorites worked on an existing local profile. |
 
-## Gaps and unverified behavior
+## Known limits
 
-- Main-story coverage beyond Normal Chapter 1, co-op, and full retail scoring parity remain unverified. Only selected stages and training characters were tested. Pain Cage score writes were checked in the database, with in-game score readback after relog still unverified.
-- Earlier War Zone and Nozzle fights showed position, animation, audio, or result-camera warnings. The newer asset index and representative practice runs worked, while a same-stage War Zone retest and Nozzle’s result transition remain open. There is no captured audio comparison.
-- Achievement entries without local server rules still lack progression tracking. The tested Dormitory room also needs enough décor before occupants start recovering Stamina and Mood.
-- Game login and gameplay traffic used loopback. The client also made external connections during startup, so a fully internet-disconnected run remains unverified. Other regions and client versions were outside this validation.
+- The official server's future shard selection, complete resident reward rules and Service certificate progress counter are unavailable. Service stays open locally. Event Shop was locked during comparison. Individual retail offers have not all been verified.
+- Co-op, other regions, full story coverage, a completely disconnected client and fresh-client gameplay with this ZIP remain unverified. The server binds to loopback. The game client can still make external requests.
+- Some achievements lack progression rules. Earlier combat checks had occasional animation, audio, positioning and result-camera warnings. A saved score alone does not verify its display after relogging.
 
-## Repository contents
+## Source and checksums
 
-The [reviewed custom source backup](pgr-4.9.1-reviewed-source.zip) includes one additional Dormitory notification edit in the account handler, for five changed C# server files in total. See the [source coverage and restore instructions](SOURCE-COVERAGE.md). The matching upstream baseline, game files, saves, credentials, and client patches are kept separately.
+The [full source changes](pgr-4.9.1-reviewed-source.zip) cover 25 C# files and 26 resources. The [Dormitory subset](pgr-4.9.1-dormitory-custom-source.zip) is included for focused review. Both reconstruct against the same pinned upstream release. See [source coverage](SOURCE-COVERAGE.md) and [Dormitory notes](SOURCE.md).
+
+| December 12 archive | SHA-256 |
+| --- | --- |
+| Portable Windows server | `ba79be342f0d111230cab94428f3dd8099aa31833f9e2d77fad0843b79d2aad5` |
+| Full source changes | `840e394fd7fe84b5dc9e4b5d3a70b6bb3be1e451caa3b2f7e64d757a4ab6b06d` |
+| Dormitory source | `c803346c58960fd4fa2d7e7370fca05f9164f6f06d5ba3d761a38b80f7b77d0c` |
