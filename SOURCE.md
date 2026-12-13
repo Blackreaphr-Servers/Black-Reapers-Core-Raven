@@ -1,4 +1,4 @@
-# Dormitory server changes
+# Black-Reapers Core | Raven Dormitory changes
 
 **December 12, 2026 · English content 1824265**
 
@@ -21,4 +21,4 @@ Extract the archive and use Python 3.10 or newer with a local copy of [InfiniteL
 py -3 replay_reviewed_source.py "..\InfiniteLoop-1.0.35" "..\PGR-Dorm-edits"
 ```
 
-The output path must be new. The script verifies the baseline and reconstructed hashes before writing. The archive includes shared handlers that also contain changes used by other features. This subset is for review. Use the [full source changes](SOURCE-COVERAGE.md) for integration, or the [Windows download](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/latest) to run the server.
+The output path must be new. The script verifies the baseline and reconstructed hashes before writing. The archive includes shared handlers that also contain changes used by other features. This subset is for review. Use the [full source changes](SOURCE-COVERAGE.md) for integration, or the [Windows download](https://github.com/Blackreaphr-Servers/Black-Reapers-Core-Raven/releases/latest) to run the server.

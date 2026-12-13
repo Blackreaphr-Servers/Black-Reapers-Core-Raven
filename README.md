@@ -1,17 +1,19 @@
-# Punishing: Gray Raven private server
+# Black-Reapers Core | Raven
+
+Unofficial local server for Punishing: Gray Raven.
 
 **Windows x64 · English 4.9.1 content · Index 1824265 · December 12, 2026**
 
-## Choose a server
+## Choose your v3 download
 
 | Windows x64 download | Starting point | Save folder |
 | --- | --- | --- |
-| [Progression v2](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/download/pgr-4.9.1-1824265-20261212/PGR-4.9.1-Progression-v2-Chapters-Windows-x64.zip) | Level 1 with Lucia. Earn a character for each completed story chapter, 3× story rewards, 90 daily and 500 weekly Black Cards. | `progression-data` |
-| [Regular server](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/download/pgr-4.9.1-1824265-20261212/pgr-4.9.1-portable-server-windows-x64.zip) | Original December 12 rules, regular EXP and starter currency. | `data` |
+| [Progression v3](https://github.com/Blackreaphr-Servers/Black-Reapers-Core-Raven/releases/download/pgr-4.9.1-1824265-20261212/Black-Reapers-Core-Raven-Progression-4.9.1-v3-Windows-x64.zip) | Start at level 1 with Lucia. Earn chapter characters, 3× story rewards and EXP, 90 daily and 500 weekly Black Cards. | `progression-data` |
+| [Regular v3](https://github.com/Blackreaphr-Servers/Black-Reapers-Core-Raven/releases/download/pgr-4.9.1-1824265-20261212/Black-Reapers-Core-Raven-Regular-4.9.1-v3-Windows-x64.zip) | Standard rewards, EXP and starter currency. Includes the same serum fixes. | `data` |
 
 Both downloads include the local solo server, .NET runtime, PowerShell and MongoDB. Bring your own compatible game client and setup. Neither download includes game files, accounts or saved progress. The server is based on [InfiniteLoop / AscNet 1.0.35](https://github.com/reiserFSs/InfiniteLoop/releases/tag/1.0.35).
 
-[Release notes and downloads](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/tag/pgr-4.9.1-1824265-20261212) · [Regular server source coverage](SOURCE-COVERAGE.md)
+[Release notes and downloads](https://github.com/Blackreaphr-Servers/Black-Reapers-Core-Raven/releases/tag/pgr-4.9.1-1824265-20261212) · [Source coverage for both editions](SOURCE-COVERAGE.md)
 
 ## Start and stop
 
@@ -22,12 +24,24 @@ Both downloads include the local solo server, .NET runtime, PowerShell and Mongo
 
 The server uses local TCP ports **8080**, **2335** and **27017**. Run one edition at a time. A fresh installation starts a separate campaign. It leaves completed saves and their claimed rewards intact. Keep the two editions' saves separate.
 
-**Upgrading from Progression v1**  
-Close the game and stop the server. Keep your v1 folder and its matching local login as a backup. Extract v2 into a new empty folder. Before the first launch, copy the entire `progression-data` folder from the stopped v1 server next to `Start server.cmd` in v2. Use the same local login. For a fresh campaign, leave that folder out and use a new login.
+**Upgrading an existing save**  
+Close the game and stop your server. Back up the old folder and matching local login. Extract v3 into a new writable folder. Before the first launch, copy your entire `progression-data` (Progression) or `data` (Regular) folder from the stopped server next to the new **Start server.cmd**. Use the same local login. Keep each save with its own edition. For a fresh campaign, leave the save folder out and use a new local login.
 
-[Progression v1](https://github.com/Blackreaphr-Servers/pgr-private-server/releases/download/pgr-4.9.1-1824265-20261212/PGR-4.9.1-Progression-3x-Windows-x64.zip) remains available for rollback with your original v1 backup.
+## Serum in v3
 
-## Progression v2
+| When you play | What you spend |
+| --- | --- |
+| Simulated Battlefield | 30 serum per successful attempt. Three attempts cost 90. |
+| Story, resource and event battles | The displayed price for each successful run. Defeats and withdrawals cost zero. |
+| First-clear-only stages | Pay once. Replays stay free. A story scene charges when first marked complete. |
+| Quick Clear | Pay the displayed stage price once, even when the game loads a different map. |
+| Auto Clear and queued Auto Fight | Pay once per run. Queued runs charge at the start. Collecting rewards is free. |
+
+The server checks your balance before charging. Automatic runs are blocked on 19 older entries that have no repeat items or EXP. Free stages stay free.
+
+**Why your balance might stay the same.** On Regular, Graffiti Blast costs 6 and awards 6 serum on first clear. Final Warning costs 10 and awards 20. Progression awards 18 and 60 respectively. The 3× bonus applies to eligible rewards and leaves prices unchanged. Missions count the amount spent before rewards.
+
+## Progression v3
 
 Finish the prologue to begin Chapter 1. First clears of Normal 1-1 through 1-8 each give **18 Commandant EXP**. Claim Liv after 1-3. Completing your first numbered chapter adds **Nanami: Storm**. The first S-rank reward is **Lee: Entropy** at 11 chapters. New frames start at level 1.
 
@@ -71,7 +85,7 @@ The number is your total of distinct completed Normal chapters, even if you play
 
 These are local progression rules. A replay only pays eligible replay rewards. Character EXP and non-story rewards are unchanged.
 
-This edition also fixes normal Research reruns when the same roster returns. Fate remains unavailable. Each Shop category rotates its own offers while retaining permanent listings, prices and purchase limits.
+Both editions fix normal Research reruns when the same roster returns. Fate remains unavailable. Each Shop category rotates its own offers while retaining permanent listings, prices and purchase limits.
 
 ## Shop changes
 
@@ -96,8 +110,9 @@ The server checks the current offer and price before spending currency. Reopenin
 
 | Check | Result |
 | --- | --- |
-| Progression v2 | Three in-game logins and clean exits on test, then three on stable. The starting balance stayed at 590 Black Cards through repeat logins. All 19 targeted server suites passed, including isolated checks for all 44 milestones and simulated resets. First clears through Normal 1-8 earned 630 Black Cards and reached level 12 at 3×, compared with 210 and level 7 at 1×, excluding login bonuses. The ZIP passed integrity checks. A full playthrough, an upgrade on another PC and a fresh client setup remain untested. |
-| Regular portable download | Extracted to a fresh folder. Three server starts and clean shutdowns. All three ports returned to idle. |
+| Raven v3 | The installed test server passed 20 suites. Of 11,298 English stage records, 828 have a recurring cost and 629 charge only on the first clear. Isolated tests simulated 1,187 wins, 270 story scenes, 161 Quick Clears and 244 stages each for immediate and queued automatic runs. The data includes inactive stages. Three live Progression logins and clean exits on test were followed by three on stable. Both ZIPs passed integrity checks. Live paid clears, co-op and installation on another PC remain unverified. |
+| Earlier Progression v2 | Three in-game logins and clean exits on test, then three on stable. The starting balance stayed at 590 Black Cards through repeat logins. All 19 targeted server suites passed, including isolated checks for all 44 milestones and simulated resets. First clears through Normal 1-8 earned 630 Black Cards and reached level 12 at 3×, compared with 210 and level 7 at 1×, excluding login bonuses. The ZIP passed integrity checks. A full playthrough, an upgrade on another PC and a fresh client setup remain untested. |
+| Earlier Regular download | Extracted to a fresh folder. Three server starts and clean shutdowns. All three ports returned to idle. |
 | Shop | 130 automated checks and four regression suites passed. Three complete in-game sessions on test, then three on stable. All 24 Daily and Voucher catalogs loaded. Reset boundaries used simulated time. |
 | Dorm | Room, Guide, commissions and resident progress were checked across restarts. Isolated tests covered Mood boundaries, duplicate rewards and all 34 supplied room layouts. |
 | Earlier gameplay checks | Normal Chapter 1, solo training, selected War Zone, Simulated Battlefield and Phantom Pain Cage stages, character progression and Music Player favorites worked on an existing local profile. |
@@ -110,12 +125,23 @@ The server checks the current offer and price before spending currency. Reopenin
 
 ## Source and checksums
 
-The source archives below cover the regular December 12 server. They predate the Progression changes. The [regular server changes](pgr-4.9.1-reviewed-source.zip) cover 25 C# files and 26 resources. The [Dormitory subset](pgr-4.9.1-dormitory-custom-source.zip) is included for focused review. Both reconstruct against the same pinned upstream release. See [source coverage](SOURCE-COVERAGE.md) and [Dormitory notes](SOURCE.md).
+The [reviewed changes](pgr-4.9.1-reviewed-source.zip) include 39 C# files, 28 resources and the Progression starter list for this update. The [Dorm subset](pgr-4.9.1-dormitory-custom-source.zip) overlaps that archive. See [reconstruction instructions](SOURCE-COVERAGE.md) and [Dorm rules](SOURCE.md).
 
-| December 12 archive | SHA-256 |
+| v3 archive | SHA-256 |
+| --- | --- |
+| Progression Windows x64 | `7904161cf2aa73591d77877b00753acf3b13e9caaaf1a240038d7758382b1324` |
+| Regular Windows x64 | `0cf6e1c766eaacd9180c4f8f1448d51ce5873b8b418e33d1bbd1f76d56e61928` |
+| Reviewed changes | `c2cd6826f177f31d463bd768528faf2f0f766e0995e248cdb8e58eeeac4e02d4` |
+| Dorm subset | `a4691970fa98e2c607c148de0222e0651bc364edcfb07dcaee68c89675cbf813` |
+
+## Previous downloads
+
+For rollback, use the original backup from that version.
+
+[Progression v2](https://github.com/Blackreaphr-Servers/Black-Reapers-Core-Raven/releases/download/pgr-4.9.1-1824265-20261212/PGR-4.9.1-Progression-v2-Chapters-Windows-x64.zip) · [Progression v1](https://github.com/Blackreaphr-Servers/Black-Reapers-Core-Raven/releases/download/pgr-4.9.1-1824265-20261212/PGR-4.9.1-Progression-3x-Windows-x64.zip) · [Earlier Regular](https://github.com/Blackreaphr-Servers/Black-Reapers-Core-Raven/releases/download/pgr-4.9.1-1824265-20261212/pgr-4.9.1-portable-server-windows-x64.zip)
+
+| Earlier archive | SHA-256 |
 | --- | --- |
 | Progression v2 Windows server | `b6be09cb244b896778427d372724d379fe14e9ccded0323a85c5c0bc186f194d` |
 | Progression v1 Windows server | `8c675fb7deb83b0d399aaf8272d2d2335e8c8dccde3394a343d21e5d0f755067` |
 | Regular Windows server | `ba79be342f0d111230cab94428f3dd8099aa31833f9e2d77fad0843b79d2aad5` |
-| Regular server source changes | `840e394fd7fe84b5dc9e4b5d3a70b6bb3be1e451caa3b2f7e64d757a4ab6b06d` |
-| Dormitory source | `c803346c58960fd4fa2d7e7370fca05f9164f6f06d5ba3d761a38b80f7b77d0c` |
